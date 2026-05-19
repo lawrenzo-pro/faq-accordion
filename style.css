@@ -1,0 +1,91 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+.viewport-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f8eeff;
+    padding: 24px;
+}
+.faq-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 600px;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.faq-header {
+    margin-bottom: 24px;
+}
+
+.faq-header h1 {
+    font-size: 32px;
+    color: #2f1533;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #f0e6f5;
+}
+.accordion-item:last-child {
+    border-bottom: none;
+}
+.accordion-trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2f1533;
+    text-align: left;
+    transition: color 0.2s ease;
+}
+.accordion-trigger:hover,
+.accordion-trigger:focus {
+    color: #ad28eb;
+    outline: none;
+}
+
+.accordion-trigger:focus-visible {
+    border-radius: 4px;
+    outline: 2px dashed #ad28eb;
+    outline-offset: 4px;
+}
+
+.icon {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ad28eb;
+    transition: transform 0.3s ease;
+}
+.accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+}
+.panel-inner {
+    overflow: hidden;
+    color: #8c6991;
+    line-height: 1.6;
+}
+.accordion-panel:not([hidden]) {
+    grid-template-rows: 1fr;
+}
+.accordion-panel:not([hidden]) .panel-inner {
+    padding-bottom: 24px;
+}
+.accordion-trigger[aria-expanded="true"] .icon {
+    transform: rotate(45deg);
+}
